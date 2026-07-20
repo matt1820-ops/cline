@@ -63,9 +63,28 @@ class HTTPRequest {
     }
     
     [string]GetFilename() {
-        $safe_url = $this.URL -replace '[\\/:*?"<>|]', '_'
-        $method_short = $this.Method.Substring(0, [Math]::Min(3, $this.Method.Length))
-        $url_part = $safe_url.Substring(0, [Math]::Min(25, $safe_url.Length))
+        # Guard against null/empty Method
+        if ([string]::IsNullOrWhiteSpace($this.Method)) {
+            $method = 'UNK'
+        } else {
+            $method = $this.Method
+        }
+        $method_short = $method.Substring(0, [Math]::Min(3, $method.Length))
+
+        # Guard against null/empty URL
+        if ([string]::IsNullOrWhiteSpace($this.URL)) {
+            $safe_url = 'no_url'
+        } else {
+            $safe_url = $this.URL -replace '[\\/:*?"<>|]', '_'
+        }
+
+        # Only trim when there is something to trim
+        if ($safe_url.Length -gt 25) {
+            $url_part = $safe_url.Substring(0, 25)
+        } else {
+            $url_part = $safe_url
+        }
+
         return "request_{0:D3}_{1}_{2}.txt" -f $this.RequestNumber, $method_short, $url_part
     }
 }
@@ -272,8 +291,13 @@ function Main {
             Write-Host ""
             StartBurp
             Write-Host ""
+            Write-Host "[!] NOTE: Burp Suite capture is a placeholder. Real capture requires:" -ForegroundColor Yellow
+            Write-Host "    1. Parsing Burp's XML project file, OR" -ForegroundColor Yellow
+            Write-Host "    2. Exporting requests manually from Burp's HTTP history`n" -ForegroundColor Yellow
+            
             CaptureRequests
             Write-Host ""
+            Write-Host "[*] Generating sample requests for demonstration..." -ForegroundColor Cyan
             $captureFile = SaveSampleCapture
         }
         

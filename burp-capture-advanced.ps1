@@ -285,9 +285,14 @@ function Main {
         
         # Monitor traffic
         Write-Host "`n[*] Traffic monitoring in progress..." -ForegroundColor Cyan
+        Write-Host "[!] NOTE: Currently using simulated requests for demonstration." -ForegroundColor Yellow
+        Write-Host "    Real capture requires Burp's XML project parsing or API integration.`n" -ForegroundColor Yellow
+        
+        # In a real implementation, we would parse $trafficLog here
+        # For now, we use simulated sample requests to demonstrate the workflow
         $trafficLog = Monitor-ProxyTraffic -ProxyPort $ProxyPort -DurationSeconds $Duration
         
-        # Simulate request capture
+        # Simulate request capture (placeholder - would use $trafficLog in production)
         $requests = Simulate-RequestCapture
         
         # Export

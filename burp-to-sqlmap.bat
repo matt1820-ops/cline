@@ -45,7 +45,7 @@ if not exist "!INPUT_FILE!" (
 )
 
 REM Run the PowerShell script
-powershell -NoProfile -ExecutionPolicy Bypass -Command "& '!PS_SCRIPT!' -InputFile '!INPUT_FILE!' -OutputDir '!OUTPUT_DIR!' -SeparateFiles"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& '!PS_SCRIPT!' -InputFile '!INPUT_FILE!' -OutputDir '!OUTPUT_DIR!'"
 
 if %ERRORLEVEL% neq 0 (
     echo.

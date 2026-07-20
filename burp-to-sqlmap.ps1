@@ -56,9 +56,28 @@ class HTTPRequest {
     }
     
     [string]GetFilename() {
-        $safe_url = $this.URL -replace '[\\/:*?"<>|]', '_'
-        $method_short = $this.Method.Substring(0, [Math]::Min(3, $this.Method.Length))
-        $url_part = $safe_url.Substring(0, [Math]::Min(30, $safe_url.Length))
+        # Guard against null/empty Method
+        if ([string]::IsNullOrWhiteSpace($this.Method)) {
+            $method = 'UNK'
+        } else {
+            $method = $this.Method
+        }
+        $method_short = $method.Substring(0, [Math]::Min(3, $method.Length))
+
+        # Guard against null/empty URL
+        if ([string]::IsNullOrWhiteSpace($this.URL)) {
+            $safe_url = 'no_url'
+        } else {
+            $safe_url = $this.URL -replace '[\\/:*?"<>|]', '_'
+        }
+
+        # Only trim when there is something to trim
+        if ($safe_url.Length -gt 30) {
+            $url_part = $safe_url.Substring(0, 30)
+        } else {
+            $url_part = $safe_url
+        }
+
         return "request_{0:D3}_{1}_{2}.txt" -f $this.RequestNumber, $method_short, $url_part
     }
 }

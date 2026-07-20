@@ -18,7 +18,7 @@ A powerful automation tool for capturing HTTP/HTTPS requests from Burp Suite Com
 - **Windows 10/11** (Windows 7+ compatible)
 - **Burp Suite Community Edition** installed
   - Download from: https://portswigger.net/burp/community/download
-  - Or install via chocolatey: `choco install burpsuite-community`
+  - Or install via Chocolatey: `choco install burpsuite-community`
 - **PowerShell 3.0+** (included with Windows 7+)
 
 ### Setup

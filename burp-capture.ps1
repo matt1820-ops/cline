@@ -12,9 +12,6 @@ Directory where captured requests will be saved. Default: user's Documents folde
 .PARAMETER Duration
 Duration to run the capture in seconds. Default: 300 (5 minutes).
 
-.PARAMETER ProjectPath
-Path to an existing Burp Suite project file (.burp). If not provided, a temporary project is created.
-
 .PARAMETER ProxyPort
 Burp Suite proxy port. Default: 8080.
 
@@ -23,15 +20,14 @@ Burp Suite proxy port. Default: 8080.
 Captures requests for 2 minutes and saves to C:\requests
 
 .EXAMPLE
-.\burp-capture.ps1 -ProjectPath "C:\project.burp" -Duration 60
-Uses an existing project and captures for 1 minute
+.\burp-capture.ps1 -Duration 60
+Captures requests for 1 minute to default location
 
 #>
 
 param(
     [string]$OutputPath = "$env:USERPROFILE\Documents",
     [int]$Duration = 300,
-    [string]$ProjectPath = "",
     [int]$ProxyPort = 8080,
     [switch]$NoStart
 )
@@ -41,7 +37,6 @@ $ErrorActionPreference = "Stop"
 # Configuration
 $BurpExePath = "$env:LOCALAPPDATA\Programs\BurpSuite\BurpSuite.exe"
 $BurpJarPath = "$env:LOCALAPPDATA\Programs\BurpSuite\burpsuite.jar"
-$TempProjectPath = "$env:TEMP\burp-capture-temp.burp"
 $TimeStamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $OutputFile = Join-Path $OutputPath "captured-requests_$TimeStamp.txt"
 
@@ -83,10 +78,16 @@ function Get-BurpProxyRequests {
     param([int]$ProxyPort)
     
     Write-Host "[*] Monitoring Burp Suite proxy on port $ProxyPort..." -ForegroundColor Cyan
+    Write-Host "[!] NOTE: This is a placeholder implementation. Real capture requires parsing Burp's XML project file or API integration." -ForegroundColor Yellow
     
-    # This will use netstat to monitor the proxy port
-    # When Burp Suite has a project open and is intercepting, requests appear in its history
-    # We'll try to connect to Burp's proxy to detect traffic
+    # This function monitors the proxy port for activity.
+    # In a full implementation, this would:
+    # 1. Parse Burp Suite's project file (XML format) to extract history
+    # 2. OR connect to Burp's REST API (if available in Community Edition)
+    # 3. OR intercept traffic via network interface monitoring
+    #
+    # For now, this returns an empty array. Users should populate captured requests
+    # manually from Burp Suite's UI export, or use the advanced script with real capture logic.
     
     $requests = @()
     $startTime = Get-Date
